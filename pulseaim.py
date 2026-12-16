@@ -26,20 +26,31 @@ objetivo_radio = 30
 mejor_puntaje = 0
 
 estado = "MENU"
-boton_jugar = pygame.Rect(300, 260, 200, 60)
 fuente_titulo = pygame.font.SysFont("arial", 64)
 tiempo_restante = 30
+
+boton_facil = pygame.Rect(300, 210, 200, 50)
+boton_normal = pygame.Rect(300, 275, 200, 50)
+boton_dificil = pygame.Rect(300, 340, 200, 50)
+boton_extremo = pygame.Rect(300, 405, 200, 50)
+
+dificultad = "NORMAL"
+
+verde = (50, 200, 120)
+celeste = (70, 160, 255)
+naranja = (255, 128, 0)
+rojo = (255, 70, 85)
+blanco = (255, 255, 255)
 
 pulso_x = 0
 pulso_y = 0
 pulso_radio = 0
 
 try:
-    with open("record.json", "r") as archivo:
-        datos = json.load(archivo)
-        mejor_puntaje = datos.get("record", 0)
+    with open("record.json", "w") as archivo:
+        records = json.load(archivo)
 except FileNotFoundError:
-    mejor_puntaje = 0
+        records = {"FACIL": 0, "NORMAL":0, "DIFICIL":0, "EXTREMO":0}
         
    
 
@@ -51,6 +62,11 @@ while corriendo:
         tiempo_restante = max(0, tiempo_total - segundos_pasados)
         if tiempo_restante == 0:
             estado = "GAMEOVER"
+            if puntos > records.get(dificultad, 0):
+                record[dificultad] = puntos
+                with open("record.json", "w") as archivo:
+                    json.dump(record, archivo)
+                       
     for evento in pygame.event.get():
         if evento.type == pygame.KEYDOWN:
             if evento.key == pygame.K_SPACE and estado == "GAMEOVER":
@@ -59,7 +75,29 @@ while corriendo:
             corriendo = False
         if evento.type == pygame.MOUSEBUTTONDOWN :
             if estado == "MENU":
-                if boton_jugar.collidepoint(evento.pos):
+                
+                if boton_facil: 
+                    radio_incial = 42
+                    tiempo_total = 35
+                    dificultad = "FACIL"
+                    estado = "CUENTA"
+                    cuentatiempo = pygame.time.get_ticks()
+                if boton_normal: 
+                    radio_incial = 30
+                    tiempo_total = 30
+                    dificultad = "NORMAL"
+                    estado = "CUENTA"
+                    cuentatiempo = pygame.time.get_ticks()
+                if boton_extremo:
+                    radio_incial = 18
+                    tiempo_total = 20
+                    dificultad = "EXTREMO"
+                    estado = "CUENTA"
+                    cuentatiempo = pygame.time.get_ticks()
+                if boton_dificil: 
+                    radio_incial = 22
+                    tiempo_total = 25
+                    dificultad = "DIFICIL"
                     estado = "CUENTA"
                     cuentatiempo = pygame.time.get_ticks()
                     
@@ -76,12 +114,20 @@ while corriendo:
                     objetivo_x = random.randint(objetivo_radio, ANCHO - objetivo_radio)
                     objetivo_y = random.randint(objetivo_radio, ALTO - objetivo_radio)
                     puntos += 1
+                    if dificultad  == "NORMAL":
+                        objetivo_radio = max(12, objetivo_radio - 1)
+                    elif dificultad in ("DIFICIL", "EXTREMO"):
+                        objetivo_radio = max(10, objetivo_radio - 2)
+                else:
+                    if dificultad == "EXTREMO":
+                        puntos = max(0, puntos - 1)
     if estado == "CUENTA":
         falta = 3 - (pygame.time.get_ticks() - cuentatiempo) / 1000    
         numero  = math.ceil(falta)
         if numero <= 0:
             estado = "JUGANDO"
             puntos = 0
+            objetivo_radio = radio_incial
             tiempo_inicio = pygame.time.get_ticks()            
             
         
@@ -90,12 +136,26 @@ while corriendo:
     
     pantalla.fill((18, 18, 28))
     if estado == "MENU":
+        pygame.draw.rect(pantalla, verde, boton_facil, border_radius=12)
+        texto_facil = fuente.render("FACIL", True, blanco)
+        pantalla.blit(texto_facil, texto_facil.get_rect(center=boton_facil.center))
+        
+        pygame.draw.rect(pantalla, celeste, boton_normal, border_radius=12)
+        texto_normal = fuente.render("NORMAL", True, blanco)
+        pantalla.blit(texto_normal, texto_normal.get_rect(center=boton_normal.center))
+        
+        pygame.draw.rect(pantalla, naranja, boton_dificil, border_radius=12)
+        texto_dificil = fuente.render("DIFICIL", True, blanco)
+        pantalla.blit(texto_dificil, texto_dificil.get_rect(center=boton_dificil.center))
+        
+        pygame.draw.rect(pantalla, rojo, boton_extremo, border_radius=12)
+        texto_extremo = fuente.render("EXTREMO", True, blanco)
+        pantalla.blit(texto_extremo, texto_extremo.get_rect(center=boton_extremo.center))
+        
         mejor_puntaje_dibujo = fuente.render(f"Record: {mejor_puntaje}", True, (255, 255, 255))
         texto_titulo = fuente_titulo.render("PULSEAIM", True, (255, 255, 255))
         pantalla.blit(texto_titulo, (260, 190))
-        pygame.draw.rect(pantalla, (50, 200, 120), boton_jugar, border_radius=12)
-        texto_jugar = fuente.render("JUGAR", True, (255, 255, 255))
-        pantalla.blit(texto_jugar, (345, 272))
+
         pantalla.blit(mejor_puntaje_dibujo, (345, 400))
         
     elif estado == "CUENTA":
