@@ -1,6 +1,7 @@
 import pygame
 import random 
 import math
+import json
 
 pygame.init()
 
@@ -29,6 +30,19 @@ boton_jugar = pygame.Rect(300, 260, 200, 60)
 fuente_titulo = pygame.font.SysFont("arial", 64)
 tiempo_restante = 30
 
+pulso_x = 0
+pulso_y = 0
+pulso_radio = 0
+
+try:
+    with open("record.json", "r") as archivo:
+        datos = json.load(archivo)
+        mejor_puntaje = datos.get("record", 0)
+except FileNotFoundError:
+    mejor_puntaje = 0
+        
+   
+
 corriendo = True
 while corriendo:
     
@@ -54,6 +68,11 @@ while corriendo:
                 distancia = math.hypot(mouse_x - objetivo_x, mouse_y -objetivo_y)
                 
                 if distancia <= objetivo_radio:
+                    pulso_x = objetivo_x
+                    pulso_y = objetivo_y
+                    pulso_radio = objetivo_radio
+                    
+                    
                     objetivo_x = random.randint(objetivo_radio, ANCHO - objetivo_radio)
                     objetivo_y = random.randint(objetivo_radio, ALTO - objetivo_radio)
                     puntos += 1
@@ -83,19 +102,35 @@ while corriendo:
         texto_cuenta = fuente_titulo.render(str(numero), True, (255, 255, 255))
         pantalla.blit(texto_cuenta, (380, 250))
     elif estado == "GAMEOVER":
+        tarjeta = pygame.Rect(200, 120, 400, 360)
+        
+        pygame.draw.rect(pantalla, (30, 32, 48), tarjeta, border_radius=16)
+        pygame.draw.rect(pantalla, (100, 220, 255), tarjeta, 2, border_radius=16)
         if puntos > mejor_puntaje:
             mejor_puntaje = puntos
-            mejoraste = fuente_titulo.render(f"tu nuevo record es: {mejor_puntaje}.¡¡Felicitaciones!!", True, (255, 255, 255))
-            pantalla.blit(mejoraste, (200, 140))
-        else:
-            gameover = fuente_titulo.render(f"puntaje final de : {puntos}", True, (255, 255, 255))
-            pantalla.blit(gameover, (200, 140))
+            with open ("record.json", "w") as archivo:
+                json.dump({"record" : mejor_puntaje}, archivo)
+        
+        tiempoa = fuente_titulo.render(f"¡TIEMPO!", True, (255, 255, 255))
+        pantalla.blit(tiempoa, tiempoa.get_rect(center=(400, 150)))
+               
+        gameover = fuente_titulo.render(f"Puntaje: {puntos}", True, (255, 255, 255))
+        pantalla.blit(gameover, gameover.get_rect(center=(400, 250)))
+        record = fuente.render(f"Record: {mejor_puntaje}", True, (255, 215, 0))
+        pantalla.blit(record, record.get_rect(center=(400, 300)))
             
-        espacio = fuente.render("toca ESPACIO para volver al menu", True, (255, 255, 255))
-        pantalla.blit(espacio, (200, 320))
+        espacio = fuente.render("toca ESPACIO para volver...", True, (255, 255, 255))
+        pantalla.blit(espacio, espacio.get_rect(center=(400, 400)))
     
     elif estado == "JUGANDO":
-        pygame.draw.circle((pantalla), (255, 80, 80), (objetivo_x, objetivo_y), (objetivo_radio))
+        if pulso_radio > 0:
+            pygame.draw.circle(pantalla, (100, 220, 255), (pulso_x, pulso_y), pulso_radio, 3)
+            pulso_radio += 4
+            if pulso_radio > 80:
+                pulso_radio = 0
+        pygame.draw.circle((pantalla), (255, 70, 85), (objetivo_x, objetivo_y), (objetivo_radio))
+        pygame.draw.circle((pantalla), (255, 255, 255), (objetivo_x, objetivo_y), int(objetivo_radio * 0.65))
+        pygame.draw.circle((pantalla), (255, 70, 85), (objetivo_x, objetivo_y), int(objetivo_radio * 0.3))
         texto_puntos = fuente.render((f"puntos: {puntos}"), True, (255, 255, 255))
         tiempo = fuente.render((f"tiempo: {tiempo_restante:.1f}"), True, (255, 255, 255))            
         pantalla.blit(texto_puntos, (20, 20))
