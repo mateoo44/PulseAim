@@ -192,6 +192,7 @@ while corriendo:
     elif estado == "GAMEOVER":
         tarjeta = pygame.Rect(200, 120, 400, 360)
         
+        
         presicion = (aciertos / disparos_totales * 100) if disparos_totales > 0 else 0
         reaccion_prom = (sum(tiempo_reaccion) / len(tiempo_reaccion)) if tiempo_reaccion else 0
         
@@ -204,6 +205,12 @@ while corriendo:
                
         gameover = fuente_titulo.render(f"Puntaje: {puntos}", True, (255, 255, 255))
         pantalla.blit(gameover, gameover.get_rect(center=(400, 250)))
+        
+        texto_presicion = fuente.render(f"presicion:{presicion:.1f}%", True, (255, 255, 255))
+        pantalla.blit(texto_presicion, texto_presicion.get_rect(center=(400, 335)))
+        
+        texto_reaccion = fuente.render(f"reaccion{int(reaccion_prom)} ms", True, (255, 255, 255))
+        pantalla.blit(texto_reaccion, texto_reaccion.get_rect(center=(400, 365)))
 
             
         espacio = fuente.render("toca ESPACIO para volver...", True, (255, 255, 255))
