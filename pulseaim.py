@@ -82,11 +82,15 @@ except (FileNotFoundError, json.JSONDecodeError):
         record = {"FACIL": 0, "NORMAL":0, "DIFICIL":0, "EXTREMO":0}
         
 if sonido_activo:
-    sonido_prueba = generar_tono(880, 200, 0.3)
-    sonido_prueba.play()
-    pygame.time.wait(500)
-   
-
+    sonido_acierto = generar_tono(880, 200, 0.3)
+else:
+    sonido_acierto = None
+    
+if sonido_activo:
+    sonido_fallo = generar_tono(220, 120, 0.3)
+else:
+    sonido_fallo = None    
+    
 corriendo = True
 while corriendo:
     
@@ -149,6 +153,8 @@ while corriendo:
                     ahora = pygame.time.get_ticks()
                     tiempo_reaccion.append(ahora - tiempo_aparicion)
                     tiempo_aparicion = ahora
+                    if sonido_activo:
+                        sonido_acierto.play()
                     
                     
                     objetivo_x = random.randint(objetivo_radio, ANCHO - objetivo_radio)
@@ -161,6 +167,8 @@ while corriendo:
                 else:
                     if dificultad == "EXTREMO":
                         puntos = max(0, puntos - 1)
+                        if sonido_activo:
+                            sonido_fallo.play()
     if estado == "CUENTA":
         falta = 3 - (pygame.time.get_ticks() - cuentatiempo) / 1000    
         numero  = math.ceil(falta)
