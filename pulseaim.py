@@ -109,11 +109,17 @@ while corriendo:
             elif estado == "JUGANDO" and tiempo_restante > 0 :
                 mouse_x, mouse_y = evento.pos
                 distancia = math.hypot(mouse_x - objetivo_x, mouse_y -objetivo_y)
+                disparos_totales += 1
                 
                 if distancia <= objetivo_radio:
                     pulso_x = objetivo_x
                     pulso_y = objetivo_y
                     pulso_radio = objetivo_radio
+                    
+                    aciertos += 1
+                    ahora = pygame.time.get_ticks()
+                    tiempo_reaccion.append(ahora - tiempo_aparicion)
+                    tiempo_aparicion = ahora
                     
                     
                     objetivo_x = random.randint(objetivo_radio, ANCHO - objetivo_radio)
