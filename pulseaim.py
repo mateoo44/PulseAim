@@ -91,6 +91,15 @@ if sonido_activo:
 else:
     sonido_fallo = None    
     
+if sonido_activo:
+    sonido_inicio1 = generar_tono(440, 600, 0.3)
+    sonido_inicio2 = generar_tono(600, 400, 0.3)
+    
+if sonido_activo:
+    sonido_gameover = generar_tono(250, 1000, 0.35)
+else:
+    sonido_gameover = None
+    
 corriendo = True
 while corriendo:
     
@@ -98,6 +107,8 @@ while corriendo:
         segundos_pasados = (pygame.time.get_ticks() - tiempo_inicio) / 1000
         tiempo_restante = max(0, tiempo_total - segundos_pasados)
         if tiempo_restante == 0:
+            if sonido_activo:
+                sonido_gameover.play()
             estado = "GAMEOVER"
             if puntos > record.get(dificultad, 0):
                 record[dificultad] = puntos
@@ -173,6 +184,10 @@ while corriendo:
         falta = 3 - (pygame.time.get_ticks() - cuentatiempo) / 1000    
         numero  = math.ceil(falta)
         if numero <= 0:
+            if sonido_activo:
+                sonido_inicio1.play()
+            pygame.time.set_timer(pygame.USEREVENT + 1, 80, loops=1)    
+            
             estado = "JUGANDO"
             puntos = 0
             disparos_totales = 0
