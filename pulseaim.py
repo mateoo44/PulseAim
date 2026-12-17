@@ -192,6 +192,10 @@ while corriendo:
     elif estado == "GAMEOVER":
         tarjeta = pygame.Rect(200, 120, 400, 360)
         
+        presicion = (aciertos / disparos_totales * 100) if disparos_totales > 0 else 0
+        reaccion_prom = (sum(tiempo_reaccion) / len(tiempo_reaccion)) if tiempo_reaccion else 0
+        
+        
         pygame.draw.rect(pantalla, (30, 32, 48), tarjeta, border_radius=16)
         pygame.draw.rect(pantalla, (100, 220, 255), tarjeta, 2, border_radius=16)
         
