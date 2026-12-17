@@ -2,6 +2,7 @@ import pygame
 import random 
 import math
 import json
+import array
 
 pygame.init()
 
@@ -38,6 +39,22 @@ boton_normal = pygame.Rect(300, 275, 200, 50)
 boton_dificil = pygame.Rect(300, 340, 200, 50)
 boton_extremo = pygame.Rect(300, 405, 200, 50)
 
+
+def generar_tono(frecuencia, duracion_ms, volumen):
+    n_muestras = int(44100 * duracion_ms / 1000)
+    muestras = []
+    for i in range(n_muestras):
+        valor = math.sin(2 * math.pi * frecuencia * i / 44100) * volumen * 32767
+        muestras.append(int(valor))
+    buffer = array.array('h', muestras).tobytes()
+    
+    return pygame.mixer.Sound(buffer=buffer)
+
+    
+    
+
+
+
 dificultad = "NORMAL"
 
 verde = (50, 200, 120)
@@ -64,6 +81,10 @@ try:
 except (FileNotFoundError, json.JSONDecodeError):
         record = {"FACIL": 0, "NORMAL":0, "DIFICIL":0, "EXTREMO":0}
         
+if sonido_activo:
+    sonido_prueba = generar_tono(880, 200, 0.3)
+    sonido_prueba.play()
+    pygame.time.wait(500)
    
 
 corriendo = True
