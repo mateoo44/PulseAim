@@ -10,6 +10,10 @@ puntos = 0
 tiempo_total = 30
 tiempo_inicio = pygame.time.get_ticks()
 
+disparos_totales = 0
+aciertos = 0
+tiempo_reaccion = []
+tiempo_aparicion = 0
 
 fuente = pygame.font.SysFont("arial", 32)
 
@@ -128,6 +132,10 @@ while corriendo:
         if numero <= 0:
             estado = "JUGANDO"
             puntos = 0
+            disparos_totales = 0
+            aciertos = 0
+            tiempo_reaccion = []
+            tiempo_aparicion = pygame.time.get_ticks()
             tiempo_inicio = pygame.time.get_ticks()   
             objetivo_radio = radio_inicial         
             
@@ -168,6 +176,7 @@ while corriendo:
         texto_titulo = fuente_titulo.render("PULSEAIM", True, (255, 255, 255))
         pantalla.blit(texto_titulo, texto_titulo.get_rect(center=(ANCHO//2, 80)))
         subtitulo = fuente.render("Aim Trainer", True, (255, 255, 255))
+        pantalla.blit(subtitulo, subtitulo.get_rect(center=(ANCHO//2, 120)))
 
         
     elif estado == "CUENTA":
