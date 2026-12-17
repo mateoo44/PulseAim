@@ -51,6 +51,14 @@ pulso_y = 0
 pulso_radio = 0
 
 try:
+    pygame.mixer.init(frequency=44100, size=-16, channels=1)
+    sonido_activo = True
+except pygame.error:
+    sonido_activo = False
+    print("audio no disponible")
+
+
+try:
     with open("record.json", "r") as archivo:
         record = json.load(archivo)
 except (FileNotFoundError, json.JSONDecodeError):
