@@ -147,10 +147,22 @@ while corriendo:
             elif objetivo_y + objetivo_radio >= ALTO:
                objetivo_y = ALTO - objetivo_radio
                vel_y = -vel_y
+               
+            mouse_x, mouse_y = pygame.mouse.get_pos()
+            distancia_mouse = math.hypot(mouse_x - objetivo_x, mouse_y - objetivo_y)
+            
+            if distancia_mouse <= objetivo_radio:
+                tiempo_dentro += 1 / 60
+                if tiempo_dentro - ultimo_punto >= 0.5:
+                    puntos += 1
+                    ultimo_punto = tiempo_dentro
+                    if sonido_activo:
+                        sonido_acierto.play()
+        
             
             
         tiempo_tracking = (pygame.time.get_ticks() - tiempo_inicio_tracking) / 1000
-        if tiempo_tracking - ultimo_aumento_velocidad  >= 5.0:
+        if tiempo_tracking - ultimo_aumento_velocidad  >= 7.0:
             vel_actual = min(vel_actual + 0.5, 12)
             vel_x = vel_actual if vel_x > 0 else -vel_actual
             vel_y = vel_actual if vel_y > 0 else -vel_actual
@@ -357,6 +369,8 @@ while corriendo:
             pulso_radio += 4
             if pulso_radio > 80:
                 pulso_radio = 0
+                
+            
         pygame.draw.circle((pantalla), (255, 70, 85), (objetivo_x, objetivo_y), (objetivo_radio))
         pygame.draw.circle((pantalla), (255, 255, 255), (objetivo_x, objetivo_y), int(objetivo_radio * 0.65))
         pygame.draw.circle((pantalla), (255, 70, 85), (objetivo_x, objetivo_y), int(objetivo_radio * 0.3))
