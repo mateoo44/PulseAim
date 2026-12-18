@@ -152,10 +152,15 @@ while corriendo:
                     tiempo_total = 25
                     dificultad = "DIFICIL"
                     estado = "CUENTA"
-                    cuentatiempo = pygame.time.get_ticks()
-                    
-                elif boton_modos.collidedict(evento.pos):
-                    estado = "MENU_MODOS"
+                    cuentatiempo = pygame.time.get_ticks() 
+                elif boton_modos.collidepoint(evento.pos):
+                    estado = "MENU_MODOS"  
+    
+            elif estado == "MENU_MODOS":
+                if boton_volver.collidepoint(evento.pos):
+                    estado = "MENU"
+                #elif boton_traking.collidepoint(evento.pos):
+                
                     
                     
             elif estado == "JUGANDO" and tiempo_restante > 0 :
@@ -298,6 +303,17 @@ while corriendo:
         pantalla.blit(tiempo, (600, 20))
         
     elif estado == "MENU_MODOS":
+        texto_sub = fuente_titulo.render("MENU MODOS", True, blanco)
+        pantalla.blit(texto_sub, texto_sub.get_rect(center=(ANCHO // 2, 100)))
+        
+        pygame.draw.rect(pantalla, celeste, boton_traking, border_radius=12)
+        texto_tracking = fuente.render("TRACKING....", True, blanco)
+        pantalla.blit(texto_tracking, texto_tracking.get_rect(center=boton_traking.center))
+        
+        
+        pygame.draw.rect(pantalla, (80, 80, 100), boton_volver, border_radius=12)
+        texto_volver = fuente.render("← VOLVER", True, blanco)
+        pantalla.blit(texto_volver, texto_volver.get_rect(center=boton_volver.center))
         
                 
     
