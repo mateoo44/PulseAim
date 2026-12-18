@@ -72,9 +72,9 @@ pulso_x = 0
 pulso_y = 0
 pulso_radio = 0
 
-vel_x = 4
-vel_y = 3
-vel_actual = 4
+vel_x = random.choice([-1, 1]) * 2
+vel_y = random.choice([-1, 1]) * 2
+vel_actual = 3
 tiempo_dentro = 0
 ultimo_punto = 0
 tiempo_inicio_tracking = 0
@@ -131,19 +131,29 @@ while corriendo:
         
         if dificultad == "TRACKING":
             objetivo_x += vel_x
-            objetivo_y += vel_x
+            objetivo_y += vel_y
+            if objetivo_x - objetivo_radio <= 0:
+                objetivo_x = objetivo_radio
+                vel_x = -vel_x
             
+            elif objetivo_x + objetivo_radio >= ANCHO:
+                objetivo_x = ANCHO - objetivo_radio
+                vel_x = -vel_x
             
-        if objetivo_x - objetivo_radio <=  0 or objetivo_x + objetivo_radio >= ANCHO:
-            vel_x = -vel_x
-        if objetivo_y - objetivo_radio <=  0 or objetivo_y + objetivo_radio >= ALTO:
-            vel_y = -vel_y
+            if objetivo_y - objetivo_radio <= 0:
+              objetivo_y = objetivo_radio
+              vel_y = -vel_y
+            
+            elif objetivo_y + objetivo_radio >= ALTO:
+               objetivo_y = ALTO - objetivo_radio
+               vel_y = -vel_y
+            
             
         tiempo_tracking = (pygame.time.get_ticks() - tiempo_inicio_tracking) / 1000
         if tiempo_tracking - ultimo_aumento_velocidad  >= 5.0:
             vel_actual = min(vel_actual + 0.5, 12)
             vel_x = vel_actual if vel_x > 0 else -vel_actual
-            vel_y = (vel_actual * 0.75) if vel_y > 0 else -(vel_actual * 0.75)
+            vel_y = vel_actual if vel_y > 0 else -vel_actual
             ultimo_aumento_velocidad = tiempo_tracking
             
                        
@@ -203,7 +213,7 @@ while corriendo:
                 
                     
                     
-            elif estado == "JUGANDO" and tiempo_restante > 0 :
+            elif estado == "JUGANDO" and tiempo_restante > 0 and dificultad != "TRACKING":
                 mouse_x, mouse_y = evento.pos
                 distancia = math.hypot(mouse_x - objetivo_x, mouse_y -objetivo_y)
                 disparos_totales += 1
@@ -254,9 +264,9 @@ while corriendo:
                objetivo_x = ANCHO // 2
                objetivo_y = ALTO // 2
                objetivo_radio = 30
-               vel_x = 4
-               vel_y = 3
-               vel_actual = 4
+               vel_x = random.choice([-1, 1]) * vel_actual
+               vel_y = random.choice([-1, 1]) * vel_actual
+               vel_actual = 3
                tiempo_dentro = 0
                ultimo_punto = 0
                tiempo_inicio_tracking = pygame.time.get_ticks()
@@ -350,10 +360,12 @@ while corriendo:
         pygame.draw.circle((pantalla), (255, 70, 85), (objetivo_x, objetivo_y), (objetivo_radio))
         pygame.draw.circle((pantalla), (255, 255, 255), (objetivo_x, objetivo_y), int(objetivo_radio * 0.65))
         pygame.draw.circle((pantalla), (255, 70, 85), (objetivo_x, objetivo_y), int(objetivo_radio * 0.3))
+        if dificultad != "TRACKING":
+            tiempo = fuente.render((f"tiempo: {tiempo_restante:.1f}"), True, (255, 255, 255))
+            pantalla.blit(tiempo, (600, 20))
+            
         texto_puntos = fuente.render((f"puntos: {puntos}"), True, (255, 255, 255))
-        tiempo = fuente.render((f"tiempo: {tiempo_restante:.1f}"), True, (255, 255, 255))            
         pantalla.blit(texto_puntos, (20, 20))
-        pantalla.blit(tiempo, (600, 20))
         
     elif estado == "MENU_MODOS":
         texto_sub = fuente_titulo.render("MENU MODOS", True, blanco)
