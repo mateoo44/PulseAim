@@ -8,6 +8,8 @@ pygame.init()
 
 puntos = 0
 
+radio_inicial = 30
+
 tiempo_total = 30
 tiempo_inicio = pygame.time.get_ticks()
 
@@ -70,6 +72,14 @@ pulso_x = 0
 pulso_y = 0
 pulso_radio = 0
 
+vel_x = 4
+vel_y = 3
+vel_actual = 4
+tiempo_dentro = 0
+ultimo_punto = 0
+tiempo_inicio_tracking = 0
+ultimo_aumento_velocidad = 0
+
 try:
     pygame.mixer.init(frequency=44100, size=-16, channels=1)
     sonido_activo = True
@@ -82,7 +92,7 @@ try:
     with open("record.json", "r") as archivo:
         record = json.load(archivo)
 except (FileNotFoundError, json.JSONDecodeError):
-        record = {"FACIL": 0, "NORMAL":0, "DIFICIL":0, "EXTREMO":0}
+        record = {"FACIL": 0, "NORMAL":0, "DIFICIL":0, "EXTREMO":0, "TRACKING":0}
         
 if sonido_activo:
     sonido_acierto = generar_tono(880, 200, 0.3)
@@ -109,7 +119,7 @@ while corriendo:
     if estado == "JUGANDO":
         segundos_pasados = (pygame.time.get_ticks() - tiempo_inicio) / 1000
         tiempo_restante = max(0, tiempo_total - segundos_pasados)
-        if tiempo_restante == 0:
+        if tiempo_restante == 0 and dificultad != "TRACKING":
             if sonido_activo:
                 sonido_gameover.play()
             estado = "GAMEOVER"
@@ -120,6 +130,14 @@ while corriendo:
                        
     for evento in pygame.event.get():
         if evento.type == pygame.KEYDOWN:
+            if estado == "GAMEOVER":
+                estado = "MENU"
+            elif estado == "JUGANDO" and dificultad == "TRACKING":
+                if puntos > record.get("TRACKING", 0):
+                    record["TRACKING"] = puntos
+                    with open("record.json", "w") as archivo:
+                        json.dump(record, archivo)
+                estado = "MENU_MODOS"
             if evento.key == pygame.K_SPACE and estado == "GAMEOVER":
                 estado = "MENU"
         if evento.type == pygame.QUIT:  
@@ -159,7 +177,10 @@ while corriendo:
             elif estado == "MENU_MODOS":
                 if boton_volver.collidepoint(evento.pos):
                     estado = "MENU"
-                #elif boton_traking.collidepoint(evento.pos):
+                elif boton_traking.collidepoint(evento.pos):
+                    dificultad = "TRACKING"
+                    estado = "CUENTA"
+                    cuentatiempo = pygame.time.get_ticks()
                 
                     
                     
@@ -196,6 +217,7 @@ while corriendo:
     if estado == "CUENTA":
         falta = 3 - (pygame.time.get_ticks() - cuentatiempo) / 1000    
         numero  = math.ceil(falta)
+            
         if numero <= 0:
             if sonido_activo:
                 sonido_inicio1.play()
@@ -208,8 +230,20 @@ while corriendo:
             tiempo_reaccion = []
             tiempo_aparicion = pygame.time.get_ticks()
             tiempo_inicio = pygame.time.get_ticks()   
-            objetivo_radio = radio_inicial         
-            
+                     
+            if dificultad == "TRACKING":
+               objetivo_x = ANCHO // 2
+               objetivo_y = ALTO // 2
+               objetivo_radio = 30
+               vel_x = 4
+               vel_y = 3
+               vel_actual = 4
+               tiempo_dentro = 0
+               ultimo_punto = 0
+               tiempo_inicio_tracking = pygame.time.get_ticks()
+               ultimo_aumento_velocidad = 0
+            else:
+                objetivo_radio = radio_inicial
         
 
     
