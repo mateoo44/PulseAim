@@ -119,6 +119,7 @@ while corriendo:
     if estado == "JUGANDO":
         segundos_pasados = (pygame.time.get_ticks() - tiempo_inicio) / 1000
         tiempo_restante = max(0, tiempo_total - segundos_pasados)
+        
         if tiempo_restante == 0 and dificultad != "TRACKING":
             if sonido_activo:
                 sonido_gameover.play()
@@ -127,6 +128,24 @@ while corriendo:
                 record[dificultad] = puntos
                 with open("record.json", "w") as archivo:
                     json.dump(record, archivo)
+        
+        if dificultad == "TRACKING":
+            objetivo_x += vel_x
+            objetivo_y += vel_x
+            
+            
+        if objetivo_x - objetivo_radio <=  0 or objetivo_x + objetivo_radio >= ANCHO:
+            vel_x = -vel_x
+        if objetivo_y - objetivo_radio <=  0 or objetivo_y + objetivo_radio >= ALTO:
+            vel_y = -vel_y
+            
+        tiempo_tracking = (pygame.time.get_ticks() - tiempo_inicio_tracking) / 1000
+        if tiempo_tracking - ultimo_aumento_velocidad  >= 5.0:
+            vel_actual = min(vel_actual + 0.5, 12)
+            vel_x = vel_actual if vel_x > 0 else -vel_actual
+            vel_y = (vel_actual * 0.75) if vel_y > 0 else -(vel_actual * 0.75)
+            ultimo_aumento_velocidad = tiempo_tracking
+            
                        
     for evento in pygame.event.get():
         if evento.type == pygame.KEYDOWN:
