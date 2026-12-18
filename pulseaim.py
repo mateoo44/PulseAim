@@ -38,6 +38,9 @@ boton_facil = pygame.Rect(300, 210, 200, 50)
 boton_normal = pygame.Rect(300, 275, 200, 50)
 boton_dificil = pygame.Rect(300, 340, 200, 50)
 boton_extremo = pygame.Rect(300, 405, 200, 50)
+boton_modos = pygame.Rect(300, 480, 200, 48)
+boton_volver = pygame.Rect(300, 500, 200, 44)
+boton_traking = pygame.Rect(300, 250, 200, 44)
 
 
 def generar_tono(frecuencia, duracion_ms, volumen):
@@ -123,6 +126,7 @@ while corriendo:
             corriendo = False
         if evento.type == pygame.MOUSEBUTTONDOWN :
             if estado == "MENU":
+                    
                 
                 
                 if boton_facil.collidepoint(evento.pos): 
@@ -149,6 +153,10 @@ while corriendo:
                     dificultad = "DIFICIL"
                     estado = "CUENTA"
                     cuentatiempo = pygame.time.get_ticks()
+                    
+                elif boton_modos.collidedict(evento.pos):
+                    estado = "MENU_MODOS"
+                    
                     
             elif estado == "JUGANDO" and tiempo_restante > 0 :
                 mouse_x, mouse_y = evento.pos
@@ -203,12 +211,11 @@ while corriendo:
     
     pantalla.fill((18, 18, 28))
     if estado == "MENU":
-        pygame.draw.rect(pantalla, verde, boton_facil, border_radius=12)
-        texto_facil = fuente.render("FACIL", True, blanco)
-        pantalla.blit(texto_facil, texto_facil.get_rect(center=boton_facil.center))
-        rec_f = fuente.render(f"record: {record.get('FACIL', 0)}", True, (255, 215, 0))
-        rec_f_ubi =  rec_f.get_rect(midleft=(500, boton_facil.centery))
-        pantalla.blit(rec_f, rec_f_ubi)        
+        #submenu
+        pygame.draw.rect(pantalla, (160, 100, 220), boton_modos, border_radius=12)
+        texto_modos = fuente.render("MAS MODOS →", True, blanco)
+        pantalla.blit(texto_modos, texto_modos.get_rect(center=boton_modos.center))
+      
         
         pygame.draw.rect(pantalla, celeste, boton_normal, border_radius=12)
         texto_normal = fuente.render("NORMAL", True, blanco)
@@ -230,6 +237,14 @@ while corriendo:
         rec_e = fuente.render(f"record: {record.get('EXTREMO', 0)}", True, (255, 215, 0))
         rec_e_ubi = rec_e.get_rect(midleft=(500, boton_extremo.centery))
         pantalla.blit(rec_e, rec_e_ubi)
+        
+        pygame.draw.rect(pantalla, verde, boton_facil, border_radius=12)
+        texto_facil = fuente.render("FACIL", True, blanco)
+        pantalla.blit(texto_facil, texto_facil.get_rect(center=boton_facil.center))
+        rec_f = fuente.render(f"record: {record.get('FACIL', 0)}", True, (255, 215, 0))
+        rec_f_ubi =  rec_f.get_rect(midleft=(500, boton_facil.centery))
+        pantalla.blit(rec_f, rec_f_ubi)        
+        
         
         texto_titulo = fuente_titulo.render("PULSEAIM", True, (255, 255, 255))
         pantalla.blit(texto_titulo, texto_titulo.get_rect(center=(ANCHO//2, 80)))
@@ -281,6 +296,9 @@ while corriendo:
         tiempo = fuente.render((f"tiempo: {tiempo_restante:.1f}"), True, (255, 255, 255))            
         pantalla.blit(texto_puntos, (20, 20))
         pantalla.blit(tiempo, (600, 20))
+        
+    elif estado == "MENU_MODOS":
+        
                 
     
     pygame.display.flip()
