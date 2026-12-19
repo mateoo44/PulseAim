@@ -9,7 +9,7 @@ pygame.init()
 puntos = 0
 
 radio_inicial = 30
-a
+
 tiempo_total = 30
 tiempo_inicio = pygame.time.get_ticks()
 
@@ -56,7 +56,8 @@ def generar_tono(frecuencia, duracion_ms, volumen):
     return pygame.mixer.Sound(buffer=buffer)
 
     
-    
+racha = 0
+multiplicador = 1    
 
 
 
@@ -245,12 +246,17 @@ while corriendo:
                     
                     objetivo_x = random.randint(objetivo_radio, ANCHO - objetivo_radio)
                     objetivo_y = random.randint(objetivo_radio, ALTO - objetivo_radio)
-                    puntos += 1
+                    racha += 1
+                    multiplicador = 1 + (racha // 5)
+                    if multiplicador > 5:
+                        multiplicador = 5
+                    puntos += multiplicador
                     if dificultad  == "NORMAL":
                         objetivo_radio = max(12, objetivo_radio - 1)
                     elif dificultad in ("DIFICIL", "EXTREMO"):
                         objetivo_radio = max(10, objetivo_radio - 2)
                 else:
+                    racha = 0
                     if dificultad == "EXTREMO":
                         puntos = max(0, puntos - 1)
                         if sonido_activo:
@@ -271,6 +277,8 @@ while corriendo:
             tiempo_reaccion = []
             tiempo_aparicion = pygame.time.get_ticks()
             tiempo_inicio = pygame.time.get_ticks()   
+            racha = 0
+            multiplicador = 1
                      
             if dificultad == "TRACKING":
                objetivo_x = ANCHO // 2
@@ -364,6 +372,9 @@ while corriendo:
         pantalla.blit(espacio, espacio.get_rect(center=(400, 400)))
     
     elif estado == "JUGANDO":
+        if racha >= 5:
+            texto_racha = fuente.render(f"RACHAx{multiplicador}", True, (255, 215, 0))
+            pantalla.blit(texto_racha, (20, 60))
         if pulso_radio > 0:
             pygame.draw.circle(pantalla, (100, 220, 255), (pulso_x, pulso_y), pulso_radio, 3)
             pulso_radio += 4
