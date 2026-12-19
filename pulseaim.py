@@ -6,6 +6,8 @@ import array
 
 pygame.init()
 
+boton_no_tocar = pygame.Rect(700, 20, 80, 30)
+
 puntos = 0
 
 radio_inicial = 30
@@ -215,6 +217,11 @@ while corriendo:
                     cuentatiempo = pygame.time.get_ticks() 
                 elif boton_modos.collidepoint(evento.pos):
                     estado = "MENU_MODOS"  
+                elif boton_no_tocar.collidepoint(evento.pos):
+                    estado = "RICKROLL"
+                    tiempo_rickroll = pygame.time.get_ticks()
+                    #if sonido_activo:    
+                
     
             elif estado == "MENU_MODOS":
                 if boton_volver.collidepoint(evento.pos):
@@ -223,6 +230,8 @@ while corriendo:
                     dificultad = "TRACKING"
                     estado = "CUENTA"
                     cuentatiempo = pygame.time.get_ticks()
+                    
+            
                 
                     
                     
@@ -339,6 +348,11 @@ while corriendo:
         subtitulo = fuente.render("Aim Trainer", True, (255, 255, 255))
         pantalla.blit(subtitulo, subtitulo.get_rect(center=(ANCHO//2, 120)))
 
+        pygame.draw.rect(pantalla, (80, 80, 100), boton_no_tocar, border_radius=8)
+        fuente_chica = pygame.font.SysFont("Arial", 14)
+        texto_nt = fuente_chica.render("NO TOCAR", True, blanco)
+        pantalla.blit(texto_nt, texto_nt.get_rect(center=boton_no_tocar.center))
+        
         
     elif estado == "CUENTA":
         texto_cuenta = fuente_titulo.render(str(numero), True, (255, 255, 255))
