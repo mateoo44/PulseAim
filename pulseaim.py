@@ -6,6 +6,8 @@ import array
 
 pygame.init()
 
+pulso_borde = 0
+
 ahora_rick = pygame.time.get_ticks()
 boton_no_tocar = pygame.Rect(700, 20, 80, 30)
 tiempo_rickroll = 0
@@ -143,6 +145,8 @@ corriendo = True
 while corriendo:
     
     if estado == "JUGANDO":
+        
+        
         
 
                 
@@ -445,14 +449,30 @@ while corriendo:
     elif estado == "JUGANDO":
         if racha >= 5:
             if multiplicador == 2:
-                color_racha = verde
+                color_borde = verde
+                grosor = 4
             elif multiplicador == 3:
-                color_racha = (255, 215, 0)
+                color_borde = (255, 215, 0)
+                grosor = 6
             elif multiplicador == 4:
-                color_racha = naranja
+                color_borde = naranja
+                grosor = 8
             else:
-                color_racha = rojo
-            texto_racha = fuente.render(f"RACHA x{multiplicador}", True, color_racha)
+                color_borde = rojo
+                grosor = 10
+                
+            if multiplicador >= 5:
+                pulso_borde = int(3 * math.sin(pygame.time.get_ticks() / 150))
+                grosor += pulso_borde
+            
+            
+            pygame.draw.rect(pantalla, color_borde, (0, 0, ANCHO, grosor))
+            pygame.draw.rect(pantalla, color_borde, (0, ALTO - grosor, ANCHO, grosor)) 
+            pygame.draw.rect(pantalla, color_borde, (0, 0, grosor, ALTO))
+            pygame.draw.rect(pantalla, color_borde, (ANCHO - grosor, 0, grosor, ALTO))  
+            
+            
+            texto_racha = fuente.render(f"RACHA x{multiplicador}", True, color_borde)
             pantalla.blit(texto_racha, (20, 60))
            
         if pulso_radio > 0:
