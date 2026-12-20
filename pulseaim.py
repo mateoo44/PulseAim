@@ -14,14 +14,9 @@ rickroll_indice = 0
 
 sonidos_rick = []
 
-#rick_roll_audio = 
+rick_roll_audio = pygame.mixer.Sound("musica.ogg")
 
-melodia_rick = [
-    (494, 180), (554, 180), (659, 280), (659, 360), (554, 180), (659, 180),
-    (494, 180), (554, 180), (659, 280), (659, 360), (554, 180), (659, 180),
-    (494, 180), (554, 180), (659, 280), (659, 360), (554, 180), (659, 180),
-    (740, 180), (659, 180), (587, 180), (554, 180), (494, 400)
-]
+melodia_rick = []
 
     
 puntos = 0
@@ -139,6 +134,11 @@ if sonido_activo:
 else:
     sonidos_rick = []
     
+try:
+    sonidos_rick = pygame.mixer.Sound("musica.ogg")
+except pygame.error:
+    sonidos_rick = None    
+
 corriendo = True
 while corriendo:
     
@@ -200,16 +200,11 @@ while corriendo:
             ultimo_aumento_velocidad = tiempo_tracking
             
     if estado == "RICKROLL":
-        ahora_rick = pygame.time.get_ticks()
-        
-        if rickroll_indice <  len(sonidos_rick) and ahora_rick - rickroll_ultimo >= 200:
-            if sonido_activo:
-                sonidos_rick[rickroll_indice].play()
-            rickroll_indice += 1
-            rickroll_ultimo = ahora_rick
-            
-        if ahora_rick - tiempo_rickroll >= 5000:
-            estado = "MENU"   
+        ahora_rick = pygame.time.get_ticks()     
+        if ahora_rick - tiempo_rickroll >= 8000:
+            estado = "MENU" 
+            if sonidos_rick:
+                sonidos_rick.stop()  
             
                        
     for evento in pygame.event.get():
@@ -262,9 +257,8 @@ while corriendo:
                     tiempo_rickroll = pygame.time.get_ticks()
                     rickroll_indice = 0
                     rickroll_ultimo = pygame.time.get_ticks()
-                    if sonido_activo and len(sonidos_rick) > 0:
-                        sonidos_rick[0].play()
-                        rickroll_indice = 1
+                    if sonido_activo and sonidos_rick:
+                        sonidos_rick.play()
                             
                 
     
