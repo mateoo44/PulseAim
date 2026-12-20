@@ -6,8 +6,24 @@ import array
 
 pygame.init()
 
+ahora_rick = pygame.time.get_ticks()
 boton_no_tocar = pygame.Rect(700, 20, 80, 30)
+tiempo_rickroll = 0
+rickroll_ultimo = 0
+rickroll_indice = 0
 
+sonidos_rick = []
+
+#rick_roll_audio = 
+
+melodia_rick = [
+    (494, 180), (554, 180), (659, 280), (659, 360), (554, 180), (659, 180),
+    (494, 180), (554, 180), (659, 280), (659, 360), (554, 180), (659, 180),
+    (494, 180), (554, 180), (659, 280), (659, 360), (554, 180), (659, 180),
+    (740, 180), (659, 180), (587, 180), (554, 180), (494, 400)
+]
+
+    
 puntos = 0
 
 radio_inicial = 30
@@ -115,11 +131,23 @@ if sonido_activo:
     sonido_gameover = generar_tono(250, 1000, 0.35)
 else:
     sonido_gameover = None
+
+sonidos_rick = []   
+if sonido_activo:
+    for freq, dur in melodia_rick:
+        sonidos_rick.append(generar_tono(freq, dur, 0.35))
+else:
+    sonidos_rick = []
     
 corriendo = True
 while corriendo:
     
     if estado == "JUGANDO":
+        
+
+                
+        
+        
         segundos_pasados = (pygame.time.get_ticks() - tiempo_inicio) / 1000
         tiempo_restante = max(0, tiempo_total - segundos_pasados)
         
@@ -171,6 +199,18 @@ while corriendo:
             vel_y = vel_actual if vel_y > 0 else -vel_actual
             ultimo_aumento_velocidad = tiempo_tracking
             
+    if estado == "RICKROLL":
+        ahora_rick = pygame.time.get_ticks()
+        
+        if rickroll_indice <  len(sonidos_rick) and ahora_rick - rickroll_ultimo >= 200:
+            if sonido_activo:
+                sonidos_rick[rickroll_indice].play()
+            rickroll_indice += 1
+            rickroll_ultimo = ahora_rick
+            
+        if ahora_rick - tiempo_rickroll >= 5000:
+            estado = "MENU"   
+            
                        
     for evento in pygame.event.get():
         if evento.type == pygame.KEYDOWN:
@@ -220,7 +260,12 @@ while corriendo:
                 elif boton_no_tocar.collidepoint(evento.pos):
                     estado = "RICKROLL"
                     tiempo_rickroll = pygame.time.get_ticks()
-                    #if sonido_activo:    
+                    rickroll_indice = 0
+                    rickroll_ultimo = pygame.time.get_ticks()
+                    if sonido_activo and len(sonidos_rick) > 0:
+                        sonidos_rick[0].play()
+                        rickroll_indice = 1
+                            
                 
     
             elif estado == "MENU_MODOS":
@@ -270,6 +315,9 @@ while corriendo:
                         puntos = max(0, puntos - 1)
                         if sonido_activo:
                             sonido_fallo.play()
+                            
+                  
+    
     if estado == "CUENTA":
         falta = 3 - (pygame.time.get_ticks() - cuentatiempo) / 1000    
         numero  = math.ceil(falta)
@@ -358,6 +406,18 @@ while corriendo:
         texto_cuenta = fuente_titulo.render(str(numero), True, (255, 255, 255))
         pantalla.blit(texto_cuenta, (380, 250))
         texto_record = fuente.render(f"Record:{record.get(dificultad, 0)}", True, (255, 215, 0))
+        
+    elif estado == "RICKROLL":
+        t = pygame.time.get_ticks()
+        color_fondo = ((t // 80) % 255,(t // 120) % 255, (t // 160) % 255)
+        pantalla.fill(color_fondo)
+        
+        titulo_rick = fuente_titulo.render("NUNCA DIGAS....", True, blanco)
+        pantalla.blit(titulo_rick, titulo_rick.get_rect(center= (ANCHO // 2, 220)))
+        
+        sub_rick = fuente.render("SABIAS QUE NO TENIAS QUE TOCAR", True, blanco)
+        pantalla.blit(sub_rick, sub_rick.get_rect(center=(ANCHO // 2, 300)))
+        
     elif estado == "GAMEOVER":
         tarjeta = pygame.Rect(200, 120, 400, 360)
         
@@ -412,6 +472,8 @@ while corriendo:
         pantalla.blit(texto_puntos, (20, 20))
         
     elif estado == "MENU_MODOS":
+        
+        
         
         texto_sub = fuente_titulo.render("MENU MODOS", True, blanco)
         pantalla.blit(texto_sub, texto_sub.get_rect(center=(ANCHO // 2, 100)))
