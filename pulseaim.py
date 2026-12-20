@@ -298,6 +298,9 @@ while corriendo:
                     multiplicador = 1 + (racha // 5)
                     if multiplicador > 5:
                         multiplicador = 5
+                        if racha % 5 == 0 and racha > 0:
+                            if sonido_activo:
+                                sonido_inicio2.play()
                     puntos += multiplicador
                     if dificultad  == "NORMAL":
                         objetivo_radio = max(12, objetivo_radio - 1)
@@ -441,8 +444,17 @@ while corriendo:
     
     elif estado == "JUGANDO":
         if racha >= 5:
-            texto_racha = fuente.render(f"RACHAx{multiplicador}", True, (255, 215, 0))
+            if multiplicador == 2:
+                color_racha = verde
+            elif multiplicador == 3:
+                color_racha = (255, 215, 0)
+            elif multiplicador == 4:
+                color_racha = naranja
+            else:
+                color_racha = rojo
+            texto_racha = fuente.render(f"RACHA x{multiplicador}", True, color_racha)
             pantalla.blit(texto_racha, (20, 60))
+           
         if pulso_radio > 0:
             pygame.draw.circle(pantalla, (100, 220, 255), (pulso_x, pulso_y), pulso_radio, 3)
             pulso_radio += 4
