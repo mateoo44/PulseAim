@@ -158,7 +158,7 @@ while corriendo:
         segundos_pasados = (pygame.time.get_ticks() - tiempo_inicio) / 1000
         tiempo_restante = max(0, tiempo_total - segundos_pasados)
         
-        if tiempo_restante == 0 and dificultad != "TRACKING":
+        if tiempo_restante == 0 and dificultad not in ("TRACKING", "PRESICION"):
             if sonido_activo:
                 sonido_gameover.play()
             estado = "GAMEOVER"
@@ -279,6 +279,7 @@ while corriendo:
                     cuentatiempo = pygame.time.get_ticks()
                 elif boton_precision.collidepoint(evento.pos):
                     dificultad = "PRESICION"
+                    tiempo_total = 99999999999999999999999999999999
                     estado = "CUENTA"
                     cuentatiempo = pygame.time.get_ticks()                    
             
