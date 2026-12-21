@@ -8,6 +8,8 @@ pygame.init()
 
 pulso_borde = 0
 
+boton_precision = pygame.Rect(300, 320, 200, 40)
+
 ahora_rick = pygame.time.get_ticks()
 boton_no_tocar = pygame.Rect(700, 20, 80, 30)
 tiempo_rickroll = 0
@@ -108,7 +110,7 @@ try:
     with open("record.json", "r") as archivo:
         record = json.load(archivo)
 except (FileNotFoundError, json.JSONDecodeError):
-        record = {"FACIL": 0, "NORMAL":0, "DIFICIL":0, "EXTREMO":0, "TRACKING":0}
+        record = {"FACIL": 0, "NORMAL":0, "DIFICIL":0, "EXTREMO":0, "TRACKING":0, "PRESICION":0}
         
 if sonido_activo:
     sonido_acierto = generar_tono(880, 200, 0.3)
