@@ -7,7 +7,8 @@ import array
 pygame.init()
 
 pulso_borde = 0
-
+clicks_restantes = 50
+aciertos_presicion = 0
 boton_precision = pygame.Rect(300, 320, 200, 40)
 
 ahora_rick = pygame.time.get_ticks()
@@ -312,13 +313,36 @@ while corriendo:
                             if sonido_activo:
                                 sonido_inicio2.play()
                     puntos += multiplicador
-                    if dificultad  == "NORMAL":
-                        objetivo_radio = max(12, objetivo_radio - 1)
-                    elif dificultad in ("DIFICIL", "EXTREMO"):
-                        objetivo_radio = max(10, objetivo_radio - 2)
+                    
+                    if dificultad == "PRESICION":
+                        if aciertos_presicion % 3 == 0:
+                            objetivo_radio = max(15, objetivo_radio - 3)
+                            clicks_restantes_restante  -= 1
+                            if clicks_restantes <= 0:
+                                estado == "GAMEOVER"
+                                if aciertos_presicion  > record.get("PRESICION, 0"):
+                                    record ["PRESICION"] = aciertos_presicion
+                                    with open("record.json", "w") as archivo:
+                                        json.dump(record, archivo)
+                    else:
+                        if dificultad == "NORMAL":
+                            objetivo_radio = max(12, objetivo_radio - 1)
+                        elif dificultad in ("DIFICIL", "EXTREMO"):
+                            objetivo_radio = max(10, objetivo_radio - 2)
+                            
+                            
                 else:
                     racha = 0
-                    if dificultad == "EXTREMO":
+                    multiplicador = 1
+                    if dificultad == "PRESICION":
+                        clicks_restantes -= 1
+                        if clicks_restantes <= 0:
+                            estado = "GAMEOVER"
+                            if aciertos_presicion > record.get("PRESICION", 0):
+                                record["PRESICION"] = aciertos_presicion
+                                with open("record.json", "w") as archivo:
+                                    json.dump(record, archivo)
+                    elif dificultad == "EXTREMO":
                         puntos = max(0, puntos - 1)
                         if sonido_activo:
                             sonido_fallo.play()
@@ -343,7 +367,17 @@ while corriendo:
             tiempo_inicio = pygame.time.get_ticks()   
             racha = 0
             multiplicador = 1
-                     
+             
+            if dificultad == "PRESICION":
+                objetivo_x = ANCHO // 2
+                objetivo_y = ALTO // 2
+                objetivo_radio = 35
+                clicks_restantes = 50
+                aciertos_presicion = 0
+            else:
+                objetivo_radio = radio_inicial
+                
+                
             if dificultad == "TRACKING":
                objetivo_x = ANCHO // 2
                objetivo_y = ALTO // 2
