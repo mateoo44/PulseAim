@@ -461,6 +461,11 @@ while corriendo:
         
     elif estado == "GAMEOVER":
         tarjeta = pygame.Rect(200, 120, 400, 360)
+        if dificultad == "PRESICION":
+            texto_stats = fuente.render(f"Acierto: {aciertos_presicion}/50", True, (255, 255, 255))
+        else:
+            texto_stats = fuente.render(f"presicion: {presicion:.1f}%", True, blanco)
+        pantalla.blit(texto_stats, texto_stats.get_rect(center=(400, 335)))
         
         
         presicion = (aciertos / disparos_totales * 100) if disparos_totales > 0 else 0
@@ -520,6 +525,14 @@ while corriendo:
             pulso_radio += 4
             if pulso_radio > 80:
                 pulso_radio = 0
+                
+        if dificultad == "PRESICION":
+            texto_ui = fuente.render(f"clicks: {clicks_restantes}", True, (255, 255, 255))
+            pantalla.blit(texto_ui, (600, 20))
+        else:
+            if dificultad != "TRACKING":
+                tiempo = fuente.render(f"tiempo: {tiempo_restante:.1f}", True, (255, 255, 255))
+                pantalla.blit(tiempo, (600, 20))
                 
         if dificultad == "TRACKING": 
             mouse_x, mouse_y = pygame.mouse.get_pos()
