@@ -317,7 +317,7 @@ while corriendo:
                     if dificultad == "PRESICION":
                         if aciertos_presicion % 3 == 0:
                             objetivo_radio = max(15, objetivo_radio - 3)
-                            clicks_restantes_restante  -= 1
+                            clicks_restantes  -= 1
                             if clicks_restantes <= 0:
                                 estado == "GAMEOVER"
                                 if aciertos_presicion  > record.get("PRESICION, 0"):
@@ -529,8 +529,8 @@ while corriendo:
         if dificultad == "PRESICION":
             texto_ui = fuente.render(f"clicks: {clicks_restantes}", True, (255, 255, 255))
             pantalla.blit(texto_ui, (600, 20))
-        else:
-            if dificultad != "TRACKING":
+        
+        elif dificultad != "TRACKING":
                 tiempo = fuente.render(f"tiempo: {tiempo_restante:.1f}", True, (255, 255, 255))
                 pantalla.blit(tiempo, (600, 20))
                 
@@ -543,9 +543,7 @@ while corriendo:
         pygame.draw.circle((pantalla), (255, 70, 85), (objetivo_x, objetivo_y), (objetivo_radio))
         pygame.draw.circle((pantalla), (255, 255, 255), (objetivo_x, objetivo_y), int(objetivo_radio * 0.65))
         pygame.draw.circle((pantalla), (255, 70, 85), (objetivo_x, objetivo_y), int(objetivo_radio * 0.3))
-        if dificultad != "TRACKING":
-            tiempo = fuente.render((f"tiempo: {tiempo_restante:.1f}"), True, (255, 255, 255))
-            pantalla.blit(tiempo, (600, 20))
+
             
         texto_puntos = fuente.render((f"puntos: {puntos}"), True, (255, 255, 255))
         pantalla.blit(texto_puntos, (20, 20))
