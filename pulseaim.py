@@ -265,6 +265,7 @@ while corriendo:
                     rickroll_ultimo = pygame.time.get_ticks()
                     if sonido_activo and sonidos_rick:
                         sonidos_rick.play()
+
                             
                 
     
@@ -275,7 +276,10 @@ while corriendo:
                     dificultad = "TRACKING"
                     estado = "CUENTA"
                     cuentatiempo = pygame.time.get_ticks()
-                    
+                elif boton_precision.collidepoint(evento.pos):
+                    dificultad = "PRESICION"
+                    estado = "CUENTA"
+                    cuentatiempo = pygame.time.get_ticks()                    
             
                 
                     
@@ -515,6 +519,12 @@ while corriendo:
         pygame.draw.rect(pantalla, (80, 80, 100), boton_volver, border_radius=12)
         texto_volver = fuente.render("← VOLVER", True, blanco)
         pantalla.blit(texto_volver, texto_volver.get_rect(center=boton_volver.center))
+        
+        pygame.draw.rect(pantalla, naranja, boton_precision, border_radius=12)
+        texto_presicion = fuente.render("PRESICION", True, blanco)
+        pantalla.blit(texto_presicion, texto_presicion.get_rect(center=boton_precision.center))
+        rec_prec = fuente.render(f"record: {record.get('PRESICION', 0)}", True, (255, 215, 0))
+        pantalla.blit(rec_prec, rec_prec.get_rect(midleft=(500, boton_precision.centery)))
         
                 
     
