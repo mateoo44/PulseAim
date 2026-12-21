@@ -199,12 +199,12 @@ while corriendo:
         
             
             
-        tiempo_tracking = (pygame.time.get_ticks() - tiempo_inicio_tracking) / 1000
-        if tiempo_tracking - ultimo_aumento_velocidad  >= 7.0:
-            vel_actual = min(vel_actual + 0.5, 12)
-            vel_x = vel_actual if vel_x > 0 else -vel_actual
-            vel_y = vel_actual if vel_y > 0 else -vel_actual
-            ultimo_aumento_velocidad = tiempo_tracking
+            tiempo_tracking = (pygame.time.get_ticks() - tiempo_inicio_tracking) / 1000
+            if tiempo_tracking - ultimo_aumento_velocidad  >= 7.0:
+                vel_actual = min(vel_actual + 0.5, 12)
+                vel_x = vel_actual if vel_x > 0 else -vel_actual
+                vel_y = vel_actual if vel_y > 0 else -vel_actual
+                ultimo_aumento_velocidad = tiempo_tracking
             
     if estado == "RICKROLL":
         ahora_rick = pygame.time.get_ticks()     
@@ -315,13 +315,15 @@ while corriendo:
                                 sonido_inicio2.play()
                     puntos += multiplicador
                     
+                    
                     if dificultad == "PRESICION":
+                        aciertos_presicion += 1
                         if aciertos_presicion % 3 == 0:
                             objetivo_radio = max(15, objetivo_radio - 3)
-                            clicks_restantes  -= 1
-                            if clicks_restantes <= 0:
-                                estado == "GAMEOVER"
-                                if aciertos_presicion  > record.get("PRESICION, 0"):
+                        clicks_restantes -= 1
+                        if clicks_restantes <= 0:
+                                estado = "GAMEOVER"
+                                if aciertos_presicion  > record.get("PRESICION", 0):
                                     record ["PRESICION"] = aciertos_presicion
                                     with open("record.json", "w") as archivo:
                                         json.dump(record, archivo)
@@ -461,12 +463,9 @@ while corriendo:
         pantalla.blit(sub_rick, sub_rick.get_rect(center=(ANCHO // 2, 300)))
         
     elif estado == "GAMEOVER":
-        tarjeta = pygame.Rect(200, 120, 400, 360)
-        if dificultad == "PRESICION":
-            texto_stats = fuente.render(f"Acierto: {aciertos_presicion}/50", True, (255, 255, 255))
-        else:
-            texto_stats = fuente.render(f"presicion: {presicion:.1f}%", True, blanco)
-        pantalla.blit(texto_stats, texto_stats.get_rect(center=(400, 335)))
+        
+        
+        tarjeta = pygame.Rect(180, 100, 440, 400)
         
         
         presicion = (aciertos / disparos_totales * 100) if disparos_totales > 0 else 0
@@ -477,20 +476,30 @@ while corriendo:
         pygame.draw.rect(pantalla, (100, 220, 255), tarjeta, 2, border_radius=16)
         
         tiempoa = fuente_titulo.render(f"¡TIEMPO!", True, (255, 255, 255))
-        pantalla.blit(tiempoa, tiempoa.get_rect(center=(400, 150)))
+        pantalla.blit(tiempoa, tiempoa.get_rect(center=(400, 140)))
                
         gameover = fuente_titulo.render(f"Puntaje: {puntos}", True, (255, 255, 255))
-        pantalla.blit(gameover, gameover.get_rect(center=(400, 250)))
+        pantalla.blit(gameover, gameover.get_rect(center=(400, 210)))
         
-        texto_presicion = fuente.render(f"presicion:{presicion:.1f}%", True, (255, 255, 255))
-        pantalla.blit(texto_presicion, texto_presicion.get_rect(center=(400, 335)))
+        if dificultad == "PRESICION":
+            texto_stats = fuente.render(f"Acierto: {aciertos_presicion}/50", True, (255, 255, 255))
+            pantalla.blit(texto_stats, texto_stats.get_rect(center=(400, 270))) 
+            texto_extra = fuente.render(f"presicion: {presicion:.1f}%", True, blanco)
+            pantalla.blit(texto_extra, texto_extra.get_rect(center=(400, 310)))
+            
+        else:
+            texto_stats = fuente.render(f"presicion: {presicion:.1f}%", True, blanco)
+            pantalla.blit(texto_stats, texto_stats.get_rect(center=(400, 270)))
+            
+            texto_reaccion = fuente.render(f"reaccion: {int(reaccion_prom)} ms", True, blanco)
+            pantalla.blit(texto_reaccion, texto_reaccion.get_rect(center=(400, 310))) 
+       
         
-        texto_reaccion = fuente.render(f"reaccion{int(reaccion_prom)} ms", True, (255, 255, 255))
-        pantalla.blit(texto_reaccion, texto_reaccion.get_rect(center=(400, 365)))
+
 
             
         espacio = fuente.render("toca ESPACIO para volver...", True, (255, 255, 255))
-        pantalla.blit(espacio, espacio.get_rect(center=(400, 400)))
+        pantalla.blit(espacio, espacio.get_rect(center=(400, 450)))
     
     elif estado == "JUGANDO":
         if racha >= 5:
