@@ -219,28 +219,29 @@ while corriendo:
                        
     for evento in pygame.event.get():
         if evento.type == pygame.KEYDOWN:
-            if estado == "GAMEOVER":
-                estado = "MENU"
-            elif estado == "JUGANDO" and dificultad == "TRACKING":
-                if puntos > record.get("TRACKING", 0):
-                    record["TRACKING"] = puntos
-                    with open("record.json", "w") as archivo:
-                        json.dump(record, archivo)
-                estado = "MENU_MODOS"
+            if evento.key == pygame.K_SPACE:
+                if estado == "GAMEOVER":
+                   estado = "MENU"
+                elif estado == "JUGANDO" and dificultad == "TRACKING":
+                    if puntos > record.get("TRACKING", 0):
+                       record["TRACKING"] = puntos
+                       with open("record.json", "w") as archivo:
+                            json.dump(record, archivo)
+                    estado = "MENU_MODOS"
                 
-            elif dificultad == "PRESICION":
-                if aciertos_presicion > record.get("PRECISION", 0):
-                    record["PRECISION"] = aciertos_presicion
-                    with open("record.json", "w") as archivo:
-                        json.dump(record, archivo)
-                estado = "MENU_MODOS"
+                elif dificultad == "PRESICION":
+                    if aciertos_presicion > record.get("PRECISION", 0):
+                        record["PRECISION"] = aciertos_presicion
+                        with open("record.json", "w") as archivo:
+                           json.dump(record, archivo)
+                    estado = "MENU_MODOS"
                 
-            else:
-                if puntos > record.get(dificultad, 0):
-                    record[dificultad] = puntos
-                    with open("record.json", "w") as archivo:
+                else:
+                  if puntos > record.get(dificultad, 0):
+                     record[dificultad] = puntos
+                     with open("record.json", "w") as archivo:
                         json.dump(record, archivo)
-                estado = "MENU"        
+                  estado = "MENU"        
                         
                 
                         
