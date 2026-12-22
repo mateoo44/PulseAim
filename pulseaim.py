@@ -231,14 +231,17 @@ while corriendo:
         if evento.type == pygame.MOUSEBUTTONDOWN :
             if estado == "MENU":
                     
+
                 
-                
-                if boton_facil.collidepoint(evento.pos): 
+                if boton_facil.collidepoint(evento.pos):
+
+                 
                     radio_inicial = 42
                     tiempo_total = 35
                     dificultad = "FACIL"
                     estado = "CUENTA"
                     cuentatiempo = pygame.time.get_ticks()
+                
                 elif boton_normal.collidepoint(evento.pos): 
                     radio_inicial = 30
                     tiempo_total = 30
@@ -401,33 +404,71 @@ while corriendo:
     pantalla.fill((18, 18, 28))
     if estado == "MENU":
         #submenu
-        pygame.draw.rect(pantalla, (160, 100, 220), boton_modos, border_radius=12)
+        mouse_pos = pygame.mouse.get_pos()
+        if boton_modos.collidepoint(mouse_pos):
+           pygame.draw.rect(pantalla, (160, 100, 220), boton_modos, border_radius=12)
+           pygame.draw.rect(pantalla, blanco, boton_modos, 2, border_radius=12)
+        
+        else:
+            pygame.draw.rect(pantalla, (160, 100, 220), boton_modos, border_radius=12)
+                    
+
         texto_modos = fuente.render("MAS MODOS →", True, blanco)
         pantalla.blit(texto_modos, texto_modos.get_rect(center=boton_modos.center))
-      
         
-        pygame.draw.rect(pantalla, celeste, boton_normal, border_radius=12)
+        mouse_pos = pygame.mouse.get_pos()
+
+        if boton_normal.collidepoint(mouse_pos):
+           pygame.draw.rect(pantalla, celeste, boton_normal, border_radius=12)
+           pygame.draw.rect(pantalla, blanco, boton_normal , 2, border_radius=12)
+        
+        else:
+            pygame.draw.rect(pantalla, celeste, boton_normal, border_radius=12)
+                    
+
+            
+
         texto_normal = fuente.render("NORMAL", True, blanco)
         pantalla.blit(texto_normal, texto_normal.get_rect(center=boton_normal.center))
         rec_n = fuente.render(f"record: {record.get('NORMAL', 0)}", True, (255, 215, 0))
         rec_n_ubi = rec_n.get_rect(midleft=(500, boton_normal.centery))
         pantalla.blit(rec_n, rec_n_ubi)
         
-        pygame.draw.rect(pantalla, naranja, boton_dificil, border_radius=12)
+        if boton_dificil.collidepoint(mouse_pos):
+           pygame.draw.rect(pantalla, naranja, boton_dificil, border_radius=12)
+           pygame.draw.rect(pantalla, blanco, boton_dificil, 2, border_radius=12)
+        
+        else:
+            pygame.draw.rect(pantalla, naranja, boton_dificil, border_radius=12)
+                    
+        
+
         texto_dificil = fuente.render("DIFICIL", True, blanco)
         pantalla.blit(texto_dificil, texto_dificil.get_rect(center=boton_dificil.center))
         rec_d = fuente.render(f"record: {record.get('DIFICIL', 0)}", True, (255, 215, 0))
         rec_d_ubi = rec_d.get_rect(midleft=(500, boton_dificil.centery))
         pantalla.blit(rec_d, rec_d_ubi)
         
-        pygame.draw.rect(pantalla, rojo, boton_extremo, border_radius=12)
+        if boton_extremo.collidepoint(mouse_pos):
+           pygame.draw.rect(pantalla, rojo, boton_extremo, border_radius=12)
+           pygame.draw.rect(pantalla, blanco, boton_extremo, 2, border_radius=12)
+        
+        else:
+            pygame.draw.rect(pantalla, rojo, boton_extremo, border_radius=12)
+            
         texto_extremo = fuente.render("EXTREMO", True, blanco)
         pantalla.blit(texto_extremo, texto_extremo.get_rect(center=boton_extremo.center))
         rec_e = fuente.render(f"record: {record.get('EXTREMO', 0)}", True, (255, 215, 0))
         rec_e_ubi = rec_e.get_rect(midleft=(500, boton_extremo.centery))
         pantalla.blit(rec_e, rec_e_ubi)
         
-        pygame.draw.rect(pantalla, verde, boton_facil, border_radius=12)
+        if boton_facil.collidepoint(mouse_pos):
+           pygame.draw.rect(pantalla, verde, boton_facil, border_radius=12)
+           pygame.draw.rect(pantalla, blanco, boton_facil, 2, border_radius=12)
+        
+        else:
+            pygame.draw.rect(pantalla, verde, boton_facil, border_radius=12)
+            
         texto_facil = fuente.render("FACIL", True, blanco)
         pantalla.blit(texto_facil, texto_facil.get_rect(center=boton_facil.center))
         rec_f = fuente.render(f"record: {record.get('FACIL', 0)}", True, (255, 215, 0))
@@ -565,17 +606,39 @@ while corriendo:
         texto_sub = fuente_titulo.render("MENU MODOS", True, blanco)
         pantalla.blit(texto_sub, texto_sub.get_rect(center=(ANCHO // 2, 100)))
         
-        pygame.draw.rect(pantalla, celeste, boton_traking, border_radius=12)
-        texto_tracking = fuente.render("TRACKING....", True, blanco)
+        mouse_pos = pygame.mouse.get_pos()
+        if boton_traking.collidepoint(mouse_pos):
+           pygame.draw.rect(pantalla, celeste, boton_traking, border_radius=12)
+           pygame.draw.rect(pantalla, blanco, boton_traking, 2, border_radius=12)
+        
+        else:
+            pygame.draw.rect(pantalla, celeste, boton_traking, border_radius=12)        
+        
+        texto_tracking = fuente.render("TRACKING", True, blanco)
         pantalla.blit(texto_tracking, texto_tracking.get_rect(center=boton_traking.center))
         rec_track = fuente.render(f"record: {record.get('TRACKING', 0)}", True, (255, 215, 0))
         pantalla.blit(rec_track, rec_track.get_rect(midleft=(500, boton_traking.centery)))
+
         
-        pygame.draw.rect(pantalla, (80, 80, 100), boton_volver, border_radius=12)
+        if boton_volver.collidepoint(mouse_pos):
+           pygame.draw.rect(pantalla, (80, 80, 100), boton_volver, border_radius=12)
+           pygame.draw.rect(pantalla, blanco, boton_volver, 2, border_radius=12)
+        
+        else:
+            pygame.draw.rect(pantalla, (80, 80, 100), boton_volver, border_radius=12)        
+        
+
         texto_volver = fuente.render("← VOLVER", True, blanco)
         pantalla.blit(texto_volver, texto_volver.get_rect(center=boton_volver.center))
+
+        if boton_precision.collidepoint(mouse_pos):
+           pygame.draw.rect(pantalla, naranja, boton_precision, border_radius=12)
+           pygame.draw.rect(pantalla, blanco, boton_precision, 2, border_radius=12)
         
-        pygame.draw.rect(pantalla, naranja, boton_precision, border_radius=12)
+        else:
+            pygame.draw.rect(pantalla, naranja, boton_precision, border_radius=12)        
+        
+        
         texto_presicion = fuente.render("PRESICION", True, blanco)
         pantalla.blit(texto_presicion, texto_presicion.get_rect(center=boton_precision.center))
         rec_prec = fuente.render(f"record: {record.get('PRESICION', 0)}", True, (255, 215, 0))
