@@ -19,8 +19,11 @@ rickroll_indice = 0
 
 sonidos_rick = []
 
-rick_roll_audio = pygame.mixer.Sound("musica.ogg")
-
+try:
+    rick_roll_audio = pygame.mixer.Sound("musica.ogg")
+except pygame.error:
+    rick_roll_audio = None
+    
 melodia_rick = []
 
     
@@ -229,7 +232,7 @@ while corriendo:
                             json.dump(record, archivo)
                     estado = "MENU_MODOS"
                 
-                elif dificultad == "PRESICION":
+                elif dificultad == "PRECISION":
                     if aciertos_presicion > record.get("PRECISION", 0):
                         record["PRECISION"] = aciertos_presicion
                         with open("record.json", "w") as archivo:
