@@ -402,6 +402,12 @@ while corriendo:
     
     
     pantalla.fill((18, 18, 28))
+    for x in range(0, ANCHO, 40):
+        pygame.draw.line(pantalla, (45, 45, 70,), (x, 0), (x, ALTO))
+    for y in range(0, ALTO, 40):
+        pygame.draw.line(pantalla, (45, 45, 70), (0, y), (ANCHO, y))   
+
+    
     if estado == "MENU":
         #submenu
         mouse_pos = pygame.mouse.get_pos()
@@ -548,6 +554,11 @@ while corriendo:
         pantalla.blit(espacio, espacio.get_rect(center=(400, 450)))
     
     elif estado == "JUGANDO":
+        for x in range(0, ANCHO, 40):
+            pygame.draw.line(pantalla, (25, 25, 40,), (x, 0), (x, ALTO))
+        for y in range(0, ALTO, 40):
+            pygame.draw.line(pantalla, (23, 23, 40), (x, 0), (ANCHO, y))        
+
         if racha >= 5:
             if multiplicador == 2:
                 color_borde = verde
@@ -606,9 +617,11 @@ while corriendo:
         
     elif estado == "MENU_MODOS":
         
+        t  = pygame.time.get_ticks() / 500
+        brillo = int(200 + 55 * math.sin(t))
+        color_menumodos = (brillo, brillo, brillo)        
         
-        
-        texto_sub = fuente_titulo.render("MENU MODOS", True, blanco)
+        texto_sub = fuente_titulo.render("MENU MODOS", True, color_menumodos)
         pantalla.blit(texto_sub, texto_sub.get_rect(center=(ANCHO // 2, 100)))
         
         mouse_pos = pygame.mouse.get_pos()
