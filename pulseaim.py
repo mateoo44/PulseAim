@@ -148,7 +148,7 @@ corriendo = True
 while corriendo:
     
     if estado == "JUGANDO":
-        
+         
         
         
 
@@ -205,6 +205,9 @@ while corriendo:
                 vel_x = vel_actual if vel_x > 0 else -vel_actual
                 vel_y = vel_actual if vel_y > 0 else -vel_actual
                 ultimo_aumento_velocidad = tiempo_tracking
+   
+                
+        
             
     if estado == "RICKROLL":
         ahora_rick = pygame.time.get_ticks()     
@@ -224,8 +227,23 @@ while corriendo:
                     with open("record.json", "w") as archivo:
                         json.dump(record, archivo)
                 estado = "MENU_MODOS"
-            if evento.key == pygame.K_SPACE and estado == "GAMEOVER":
-                estado = "MENU"
+                
+            elif dificultad == "PRESICION":
+                if aciertos_presicion > record.get("PRECISION", 0):
+                    record["PRECISION"] = aciertos_presicion
+                    with open("record.json", "w") as archivo:
+                        json.dump(record, archivo)
+                estado = "MENU_MODOS"
+                
+            else:
+                if puntos > record.get(dificultad, 0):
+                    record[dificultad] = puntos
+                    with open("record.json", "w") as archivo:
+                        json.dump(record, archivo)
+                estado = "MENU"        
+                        
+                
+                        
         if evento.type == pygame.QUIT:  
             corriendo = False
         if evento.type == pygame.MOUSEBUTTONDOWN :
@@ -316,7 +334,10 @@ while corriendo:
                         if racha % 5 == 0 and racha > 0:
                             if sonido_activo:
                                 sonido_inicio2.play()
-                    puntos += multiplicador
+                    if dificultad == "PRESICION":
+                        puntos += 1
+                    else:    
+                        puntos += multiplicador
                     
                     
                     if dificultad == "PRESICION":
@@ -614,6 +635,9 @@ while corriendo:
             
         texto_puntos = fuente.render((f"puntos: {puntos}"), True, (255, 255, 255))
         pantalla.blit(texto_puntos, (20, 20))
+        
+        texto_salir = fuente_chica.render("toca ESPACIO para salir", True, (150, 150, 170))
+        pantalla.blit(texto_salir, texto_salir.get_rect(center=(ANCHO // 2, ALTO - 25)))          
         
     elif estado == "MENU_MODOS":
         
