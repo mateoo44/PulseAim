@@ -475,10 +475,15 @@ while corriendo:
         rec_f_ubi =  rec_f.get_rect(midleft=(500, boton_facil.centery))
         pantalla.blit(rec_f, rec_f_ubi)        
         
-        
-        texto_titulo = fuente_titulo.render("PULSEAIM", True, (255, 255, 255))
+        t  = pygame.time.get_ticks() / 500
+        brillo = int(200 + 55 * math.sin(t))
+        color_titulo = (brillo, brillo, brillo)
+        texto_titulo = fuente_titulo.render("PULSEAIM", True, color_titulo)
         pantalla.blit(texto_titulo, texto_titulo.get_rect(center=(ANCHO//2, 80)))
-        subtitulo = fuente.render("Aim Trainer", True, (255, 255, 255))
+        
+        sub_brillo = int(150 + 45 * math.sin(t))
+        color_subtitulo = (sub_brillo, sub_brillo, sub_brillo)
+        subtitulo = fuente.render("Aim Trainer", True, color_subtitulo)
         pantalla.blit(subtitulo, subtitulo.get_rect(center=(ANCHO//2, 120)))
 
         pygame.draw.rect(pantalla, (80, 80, 100), boton_no_tocar, border_radius=8)
